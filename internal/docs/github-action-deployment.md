@@ -32,7 +32,7 @@ vim scripts/deploy-action-to-all-repos.sh
 
 Update these variables:
 ```bash
-ORG="f-secure"
+ORG="YOUR_ORG"  # Replace with your GitHub organization name
 TOPIC="backstage-component"  # Or your topic tag
 WORKFLOW_FILE=".github/workflows/techdocs-compliance.yml"
 ```
@@ -82,12 +82,12 @@ For each repo (or organization-wide):
 
 ```bash
 # Set secrets
-gh secret set PLATFORM_API_TOKEN --repo f-secure/your-repo
-gh secret set SLACK_WEBHOOK_PLATFORM --repo f-secure/your-repo
+gh secret set PLATFORM_API_TOKEN --repo YOUR_ORG/your-repo
+gh secret set SLACK_WEBHOOK_PLATFORM --repo YOUR_ORG/your-repo
 
 # Or set organization-wide
-gh secret set PLATFORM_API_TOKEN --org f-secure
-gh secret set SLACK_WEBHOOK_PLATFORM --org f-secure
+gh secret set PLATFORM_API_TOKEN --org YOUR_ORG
+gh secret set SLACK_WEBHOOK_PLATFORM --org YOUR_ORG
 ```
 
 ---
@@ -100,10 +100,10 @@ Use GitHub's `.github` repository for organization defaults:
 
 ```bash
 # Create special .github repo in your org
-gh repo create f-secure/.github --public
+gh repo create YOUR_ORG/.github --public
 
 # Clone it
-gh repo clone f-secure/.github
+gh repo clone YOUR_ORG/.github
 cd .github
 ```
 
@@ -201,9 +201,9 @@ Based on result:
 If you set up platform dashboard API:
 ```bash
 # Posts to your dashboard
-POST https://platform-dashboard.f-secure.com/api/techdocs-compliance
+POST https://platform-dashboard.your-org.com/api/techdocs-compliance
 {
-  "repo": "f-secure/security-hub-api",
+  "repo": "YOUR_ORG/security-hub-api",
   "status": "compliant",
   "score": 10,
   "timestamp": "2026-02-23T09:00:00Z"
@@ -297,11 +297,11 @@ Edit `.github/workflows/techdocs-compliance.yml`:
 # Add custom checks
 - name: Check Custom Standards
   run: |
-    # Check for F-Secure specific requirements
-    if grep -q "F-Secure" docs/index.md; then
-      echo "✅ Mentions F-Secure"
+    # Check for organization-specific requirements
+    if grep -q "YOUR_ORG" docs/index.md; then
+      echo "✅ Mentions organization name"
     else
-      echo "⚠️  Should mention F-Secure in overview"
+      echo "⚠️  Should mention organization name in overview"
     fi
 ```
 
@@ -330,7 +330,7 @@ on:
 
 **If deployment fails:**
 1. Check GitHub CLI is authenticated: `gh auth status`
-2. Check you have org access: `gh repo list f-secure`
+2. Check you have org access: `gh repo list YOUR_ORG`
 3. Check secrets are set: `gh secret list`
 
 **If action doesn't run:**

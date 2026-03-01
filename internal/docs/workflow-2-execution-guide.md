@@ -38,7 +38,7 @@ cd ~/github/techdoc_poc
 vim scripts/deploy-action-to-all-repos.sh
 
 # Check configuration:
-# ORG="f-secure"
+# ORG="YOUR_ORG"
 # TOPIC="backstage-component"  # Your topic tag
 ```
 
@@ -87,11 +87,11 @@ For Slack notifications and dashboard:
 
 ```bash
 # Organization-wide (recommended)
-gh secret set PLATFORM_API_TOKEN --org f-secure
-gh secret set SLACK_WEBHOOK_PLATFORM --org f-secure
+gh secret set PLATFORM_API_TOKEN --org YOUR_ORG
+gh secret set SLACK_WEBHOOK_PLATFORM --org YOUR_ORG
 
 # Or per-repo
-gh secret set PLATFORM_API_TOKEN --repo f-secure/security-hub-api
+gh secret set PLATFORM_API_TOKEN --repo YOUR_ORG/security-hub-api
 ```
 
 #### Step 5: First Audit Runs
@@ -159,9 +159,9 @@ Full guide: [link to repo]
 cd claude-skills
 cat > package.json << 'JSON'
 {
-  "name": "@f-secure-internal/techdocs-skills",
+  "name": "@your-org/techdocs-skills",
   "version": "1.0.0",
-  "description": "Claude Code skills for F-Secure TechDocs",
+  "description": "Claude Code skills for TechDocs",
   "scripts": {
     "postinstall": "mkdir -p ~/.claude/skills && cp -r techdocs-* ~/.claude/skills/"
   }
@@ -169,10 +169,10 @@ cat > package.json << 'JSON'
 JSON
 
 # Publish to internal registry
-npm publish --registry https://npm.internal.f-secure.com
+npm publish --registry https://npm.internal.your-org.com
 
 # Teams install:
-npm install -g @f-secure-internal/techdocs-skills
+npm install -g @your-org/techdocs-skills
 # Auto-installs to ~/.claude/skills/
 ```
 
@@ -186,7 +186,7 @@ For services where teams need help:
 
 ```bash
 # 1. Clone the repo
-git clone git@github.com:f-secure/legacy-api.git
+git clone git@github.com:YOUR_ORG/legacy-api.git
 cd legacy-api
 
 # 2. Generate docs
@@ -324,7 +324,7 @@ Build simple dashboard that collects compliance data from GitHub Actions.
 Let's say you have these services:
 
 ```
-F-Secure Backstage Components:
+Your Backstage Components:
 1. security-hub-api (your team)
 2. findings-aggregator (your team)
 3. backstage-plugin-security (your team)

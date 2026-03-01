@@ -10,7 +10,7 @@ echo "========================================="
 echo ""
 
 # Configuration
-ORG="f-secure"
+ORG="YOUR_ORG"  # Replace with your GitHub organization name
 TOPIC="backstage-component"  # Change this to your topic tag
 WORKFLOW_FILE=".github/workflows/techdocs-compliance.yml"
 BRANCH_NAME="ci/add-techdocs-compliance"
@@ -167,7 +167,7 @@ for repo in $REPOS; do
 ## Impact
 
 ✅ **Automatic compliance tracking** - no manual audits needed
-✅ **Consistent documentation** - enforces F-Secure standards
+✅ **Consistent documentation** - enforces your organization's standards
 ✅ **Prevents regressions** - catches issues in PRs
 ✅ **Zero maintenance** - runs automatically
 

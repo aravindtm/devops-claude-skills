@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Repository Is
 
-A toolkit for standardizing TechDocs documentation across F-Secure Backstage services. It contains:
+A toolkit for standardizing TechDocs documentation across Backstage services. It contains:
 - **3 Claude Code skills** for automated doc generation and compliance checking
 - **A GitHub Actions workflow template** for organization-wide compliance automation
 - **Deployment scripts** for rolling out the action to all repos
@@ -49,8 +49,8 @@ This script uses `gh` CLI to find repos by topic tag, clones each to a temp dir,
 
 For org-wide secrets (Slack webhook, platform API token):
 ```bash
-gh secret set SLACK_WEBHOOK_PLATFORM --org f-secure
-gh secret set PLATFORM_API_TOKEN --org f-secure
+gh secret set SLACK_WEBHOOK_PLATFORM --org YOUR_ORG
+gh secret set PLATFORM_API_TOKEN --org YOUR_ORG
 ```
 
 ## Architecture
