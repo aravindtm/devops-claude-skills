@@ -1,0 +1,17 @@
+{
+  "name": "platform-claude-skills",
+  "version": "1.0.0",
+  "description": "Claude Code skills for TechDocs documentation standardization",
+  "keywords": ["claude", "claude-code", "skills", "techdocs", "backstage"],
+  "license": "MIT",
+  "bin": {
+    "platform-claude-skills": "./bin/install.js"
+  },
+  "files": [
+    "bin/",
+    "skills/"
+  ],
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
